@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- 한글이 깨지지 않게 하는 설정 -->
+  <meta charset="UTF-8">
+  <!-- 휴대폰에서도 화면 크기에 맞게 보이게 하는 설정 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>100m 균형 달리기</title>
+  <!-- 디자인 파일 연결 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>100m 균형 달리기</h1>
+    <p class="guide"><b>A</b> 왼발 · <b>D</b> 오른발 &nbsp;|&nbsp; 번갈아 빠르게 연타하세요!<br>
+    앞으로 쏠리면 <b>A</b>, 뒤로 쏠리면 <b>D</b></p>
+
+    <!-- 기록판: 거리, 시간, 최고 기록 -->
+    <div class="board">
+      <div>거리 <strong id="distance">0</strong>m</div>
+      <div>시간 <strong id="time">0.0</strong>초</div>
+      <div>최고 <strong id="best">-</strong></div>
+    </div>
+
+    <!-- 위험 게이지: 바늘이 오른쪽 끝에 닿으면 넘어져요 -->
+    <div class="balance">
+      <span>안전</span>
+      <div class="gauge"><div id="needle" class="needle"></div></div>
+      <span>위험</span>
+    </div>
+
+    <!-- 균형 게이지: 휘청이면 바늘이 앞이나 뒤로 움직여요 -->
+    <div class="balance">
+      <span>뒤</span>
+      <div class="gauge both"><div id="balanceNeedle" class="needle"></div></div>
+      <span>앞</span>
+    </div>
+
+    <!-- 게임 화면 -->
+    <div class="stage">
+      <svg viewBox="0 0 800 400" role="img" aria-label="트랙 위에 서 있는 검은 캐릭터">
+        <!-- 트랙 (갈색) -->
+        <rect x="0" y="300" width="800" height="100" fill="#8b5a2b"/>
+        <line x1="0" y1="302" x2="800" y2="302" stroke="#fff" stroke-width="4"/>
+        <line x1="0" y1="370" x2="800" y2="370" stroke="#fff" stroke-width="3" opacity="0.6"/>
+
+        <!-- 거리 표지판과 결승선: script.js가 여기에 그려요 -->
+        <g id="world"></g>
+
+        <!-- 캐릭터 (검은색). 발 아래(250, 330)가 기준점이에요. 모양은 script.js가 정해요 -->
+        <g id="runner">
+          <g stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <polyline id="legL"/>
+            <polyline id="legR"/>
+            <polyline id="body"/>
+            <polyline id="armL"/>
+            <polyline id="armR"/>
+            <circle id="head" r="28"/>
+          </g>
+        </g>
+      </svg>
+
+      <!-- 시작 안내와 결과 창 -->
+      <div id="message" class="message">
+        <p id="messageText">A와 D를 번갈아 눌러 출발!</p>
+        <button id="restart" type="button" hidden>다시 하기 (R)</button>
+      </div>
+    </div>
+
+    <!-- 휴대폰용 버튼 (마우스로 눌러도 돼요) -->
+    <div class="controls">
+      <button id="btnA" type="button">A<small>왼발</small></button>
+      <button id="btnD" type="button">D<small>오른발</small></button>
+    </div>
+  </main>
+
+  <!-- 동작 파일 연결 (화면을 다 만든 뒤에 실행되도록 맨 아래에 둬요) -->
+  <script src="script.js"></script>
+</body>
+</html>

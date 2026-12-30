@@ -1,0 +1,105 @@
+/* 모든 요소의 크기 계산을 쉽게 해주는 설정 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* 전체 화면: 파란 배경, 흰 글씨, 큰 글씨 */
+body {
+  background: #1565c0;
+  color: #fff;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 22px;
+  text-align: center;
+  padding: 16px;
+}
+
+/* 가운데 정렬과 최대 너비 */
+main { max-width: 900px; margin: 0 auto; }
+
+h1 { font-size: 44px; margin-bottom: 8px; }
+.guide { font-size: 24px; margin-bottom: 14px; word-break: keep-all; }
+
+/* 기록판: 세 칸을 가로로 나란히 */
+.board { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.board div { background: #0d47a1; border-radius: 12px; padding: 8px 20px; }
+.board strong { font-size: 36px; font-variant-numeric: tabular-nums; }
+
+/* 위험 게이지: 왼쪽 초록(안전)에서 오른쪽 빨강(위험) */
+.balance { display: flex; align-items: center; gap: 12px; margin: 16px 0; }
+.gauge {
+  position: relative;
+  flex: 1;
+  height: 28px;
+  border: 3px solid #fff;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #43a047 0 50%, #fdd835 50% 75%, #e53935 75%);
+}
+.needle {
+  position: absolute;
+  top: -8px;
+  left: 0;              /* script.js가 이 값을 바꿔요 */
+  width: 10px;
+  height: 38px;
+  margin-left: -5px;
+  background: #000;
+  border: 2px solid #fff;
+  border-radius: 4px;
+}
+
+/* 균형 게이지: 가운데가 안전 */
+.gauge.both {
+  background: linear-gradient(90deg, #e53935 0 12%, #fdd835 12% 30%,
+              #43a047 30% 70%, #fdd835 70% 88%, #e53935 88%);
+}
+.balance { margin: 10px 0; }
+#balanceNeedle { left: 50%; }
+
+/* 게임 화면 */
+.stage { position: relative; border: 4px solid #fff; border-radius: 16px; overflow: hidden; background: #1e88e5; }
+.stage svg { display: block; width: 100%; height: auto; }
+
+/* 안내 창 (화면 위쪽에 떠 있어요) */
+.message {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  font-size: 28px;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px #000;
+  word-break: keep-all;
+}
+
+/* 버튼 모양 */
+button {
+  font-family: inherit;
+  font-weight: bold;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  background: #fff;
+  color: #000;
+}
+#restart { font-size: 24px; padding: 10px 24px; margin-top: 8px; }
+
+.controls { display: flex; gap: 16px; margin-top: 16px; }
+.controls button {
+  flex: 1;
+  font-size: 44px;
+  padding: 14px;
+  touch-action: manipulation; /* 빠르게 눌러도 화면이 확대되지 않게 */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.controls button:active { background: #fdd835; transform: translateY(3px); }
+.controls button.hint { background: #fdd835; outline: 6px solid #e53935; }
+.controls small { display: block; font-size: 20px; }
+
+/* 좁은 화면(휴대폰)에서는 글씨를 조금 줄여요 */
+@media (max-width: 600px) {
+  body { font-size: 18px; }
+  h1 { font-size: 32px; }
+  .guide { font-size: 19px; }
+  .message { font-size: 17px; }
+  #restart { font-size: 17px; padding: 6px 16px; }
+}
