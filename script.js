@@ -3,9 +3,9 @@ const GOAL = 100;          // 목표 거리(m)
 const STEP = 1.2;          // 한 걸음에 가는 거리(m)
 const DANGER_SPEED = 80;   // 1초에 위험이 차오르는 정도
 const STEP_RECOVER = 18;   // 번갈아 누를 때마다 줄어드는 위험
-const SAME_PENALTY = 0;   // 같은 발을 또 누를 때 늘어나는 위험
+const SAME_PENALTY = 25;   // 같은 발을 또 누를 때 늘어나는 위험
 const WOBBLE_CHANCE = 0.2; // 누를 때 몸이 휘청일 확률 (0.3 = 30%)
-const WOBBLE_START = 50;   // 휘청이기 시작할 때의 기울기
+const WOBBLE_START = 60;   // 휘청이기 시작할 때의 기울기
 const WOBBLE_SPEED = 50;   // 휘청이는 동안 1초에 더 기우는 정도
 const WOBBLE_PENALTY = 30; // 휘청일 때 반대 키를 누르면 더 기우는 정도
 const METER = 60;          // 화면에서 1m의 길이(픽셀)
